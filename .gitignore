@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+
+DiaRetina/dataset/train.csv
+DiaRetina/dataset/train_images/
+DiaRetina/dataset/*.zip
+
+DiaRetina/models/*
+!DiaRetina/models/.gitkeep
