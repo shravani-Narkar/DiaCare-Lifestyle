@@ -2,10 +2,10 @@ __pycache__/
 *.py[cod]
 .venv/
 .env
+.ipynb_checkpoints/
 
 DiaRetina/dataset/train.csv
 DiaRetina/dataset/train_images/
 DiaRetina/dataset/*.zip
 
 DiaRetina/models/*
-!DiaRetina/models/.gitkeep
