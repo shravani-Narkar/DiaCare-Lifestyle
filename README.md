@@ -114,7 +114,7 @@ The project is being developed incrementally.
 - [x] MobileNetV2 implementation
 - [x] Model training and evaluation
 - [ ] ResNet50 comparison
-- [ ] Multilingual retinal report generation
+- [x] Multilingual retinal report generation
 - [ ] Home eye-check module
 - [ ] Smart nutrition analyzer
 - [ ] Medication and routine manager
