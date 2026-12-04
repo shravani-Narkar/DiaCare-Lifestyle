@@ -109,10 +109,10 @@ DiaCare-Lifestyle/
 
 The project is being developed incrementally.
 
-- [ ] APTOS dataset exploration
-- [ ] Retinal image preprocessing
-- [ ] MobileNetV2 implementation
-- [ ] Model training and evaluation
+- [x] APTOS dataset exploration
+- [x] Retinal image preprocessing
+- [x] MobileNetV2 implementation
+- [x] Model training and evaluation
 - [ ] ResNet50 comparison
 - [ ] Multilingual retinal report generation
 - [ ] Home eye-check module
