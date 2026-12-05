@@ -116,7 +116,7 @@ The project is being developed incrementally.
 - [ ] ResNet50 comparison
 - [x] Multilingual retinal report generation
 - [ ] Home eye-check module
-- [ ] Smart nutrition analyzer
+- [x] Smart nutrition analyzer
 - [ ] Medication and routine manager
 - [ ] Lifestyle companion
 - [ ] Database integration
