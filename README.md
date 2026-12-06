@@ -60,20 +60,74 @@ The project uses transfer learning to adapt pretrained CNN architectures to reti
 | Component | Technology |
 |---|---|
 | Programming | Python |
-| Deep Learning | TensorFlow, Keras |
+| Deep Learning | TensorFlow / Keras, MobileNetV2 (transfer learning) |
 | Image Processing | OpenCV, Pillow |
-| Data Processing | Pandas, NumPy |
+| Data Processing | Pandas, NumPy, Rapidfuzz |
 | Visualization | Matplotlib, Seaborn |
+| OCR | Tesseract, pytesseract, Pillow, pypdfium2 |
 | Model Evaluation | Scikit-learn |
+| Meal Parsing | Google Gemini API (food parsing and suggestions only; nutrition maths is done in Python from the dataset) |
 | Frontend | Streamlit |
-| Database | MySQL |
-| Backend | Flask / FastAPI |
+| Notifications | Web Push (VAPID, service worker), SMTP email |
+| PWA server | Flask |
+| Games | JavaScript inside Streamlit components |
+| Hosting target | Render |
+
+## Setup (Windows)
+ 
+### 1. Prerequisites
+- Python 3.10 or newer
+- [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki). The default install location `C:\Program Files\Tesseract-OCR` is detected automatically. Otherwise set `TESSERACT_CMD` in `.env`.
+ 
+### 2. Install
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+ 
+### 3. Configure
+Copy `.env.example` to `.env` and fill it in. Never commit `.env`.
+ 
+Generate your Web Push keys once and paste the output into `.env`:
+```
+python generate_vapid.py
+```
+ 
+### 4. Run (three separate terminals, each with the venv activated)
+ 
+| Terminal | Command | Purpose |
+|---|---|---|
+| 1 | `streamlit run app.py` | The application |
+| 2 | `python worker.py` | Sends reminders, even when the site is closed |
+| 3 | `python -m pwa_server.app` | Phone notification setup page (http://localhost:5001) |
+ 
+### 5. Run the tests
+```
+python -m tests.test_routine
+```
+ 
+---
+ 
+## Environment variables
+ 
+See `.env.example`. Summary:
+ 
+| Variable | Used for |
+|---|---|
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Smart Nutrition meal parsing |
+| `DATABASE_URL` | Leave empty for local SQLite; set a Postgres URL in production |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Email reminders |
+| `VAPID_PRIVATE_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_SUBJECT` | Web Push |
+| `PWA_URL`, `PWA_SETUP_CODE` | Phone setup page and its access code |
+| `TESSERACT_CMD` | Only if Tesseract is not found automatically |
+ 
+---
 
 ## 🔮 Planned Integrations
 
 The following technologies are planned for future development:
 
-- **Google Gemini API:** Primary LLM provider for natural-language interaction, food logging assistance and prescription information extraction, subject to user verification.
 - **Grok API:** Alternate LLM provider for fallback support when the primary API is unavailable, overloaded or has exhausted its usage quota.
 - **LangGraph:** Workflow orchestration for coordinating multi-step AI tasks where necessary.
 
@@ -105,17 +159,11 @@ The project is being developed incrementally.
 - [ ] Medication and routine manager
 - [x] Lifestyle companion
 - [ ] Database integration
-- [x] Health history dashboard
+- [ ] Health history dashboard
 
-## 🔒 Healthcare & Safety Considerations
-
-DiaCare Lifestyle is an educational and health-management project, not a replacement for professional medical diagnosis or treatment.
-
-- AI-generated retinal screening results are not definitive diagnoses.
-- Medication schedules must follow the user's prescription.
-- Nutrition values and GI estimates are approximate.
-- Home eye checks cannot rule out diabetic retinopathy.
-- Patient health records must be handled with appropriate privacy and security protections.
+## Disclaimer
+ 
+DiaCare Lifestyle provides general educational information and reminder tools only. It does not replace professional medical advice, diagnosis or treatment.
 
 ## 👩‍💻 Project Development
 
