@@ -15,14 +15,9 @@ The goal is to make everyday health management more accessible, understandable a
 ### 1. DiaRetina – AI Retinal Screening
 - Retinal image classification using Convolutional Neural Networks (CNN).
 - Transfer learning using pretrained MobileNetV2.
-- ResNet50 model comparison.
 - Five-level diabetic retinopathy severity classification using the APTOS 2019 dataset.
 - Simple retinal screening report explanations.
 - Multilingual report support.
-
-### 2. Home Eye Check
-- Optional basic vision self-assessment.
-- Simple home-based visual checks.
 
 ### 3. Smart Nutrition Analyzer
 - Voice-based food logging.
@@ -41,7 +36,6 @@ The goal is to make everyday health management more accessible, understandable a
 - Exercise and yoga education.
 - Food-planning guidance.
 - Relaxation activities and interactive games.
-- Healthy lifestyle habit tracking.
 
 ### 6. Health History & Progress Dashboard
 - Glucose monitoring and historical trend visualization.
@@ -52,8 +46,6 @@ The goal is to make everyday health management more accessible, understandable a
 ## 🧠 AI/ML Approach
 
 **Primary model:** MobileNetV2
-
-**Comparison model:** ResNet50
 
 **Dataset:** APTOS 2019 Blindness Detection
 
@@ -113,9 +105,7 @@ The project is being developed incrementally.
 - [x] Retinal image preprocessing
 - [x] MobileNetV2 implementation
 - [x] Model training and evaluation
-- [ ] ResNet50 comparison
 - [x] Multilingual retinal report generation
-- [ ] Home eye-check module
 - [x] Smart nutrition analyzer
 - [ ] Medication and routine manager
 - [x] Lifestyle companion
