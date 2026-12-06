@@ -120,7 +120,7 @@ The project is being developed incrementally.
 - [ ] Medication and routine manager
 - [ ] Lifestyle companion
 - [ ] Database integration
-- [ ] Health history dashboard
+- [x] Health history dashboard
 
 ## 🔒 Healthcare & Safety Considerations
 
