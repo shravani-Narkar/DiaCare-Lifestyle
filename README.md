@@ -19,25 +19,22 @@ The goal is to make everyday health management more accessible, understandable a
 - Simple retinal screening report explanations.
 - Multilingual report support.
 
-### 3. Smart Nutrition Analyzer
-- Voice-based food logging.
+### 2. Smart Nutrition Analyzer
 - Approximate calorie, protein, carbohydrate and fat estimation.
-- Glycemic Index (GI) awareness and food suggestions.
-- Approximate portion-size estimation.
+- Parses an Indian meal description, looks up nutrition values from a dataset and reports Glycemic Index
 - Balanced meal recommendations.
 
-### 4. Daily Routine & Medication Manager
+### 3. Daily Routine & Medication Manager
 - Medication reminders based strictly on user-provided prescriptions.
-- Meal, sleep and exercise scheduling.
 - HbA1c and retinal screening appointment reminders.
 - Appointment and medication history.
 
-### 5. Lifestyle & Stress Companion
+### 4. Lifestyle & Stress Companion
 - Exercise and yoga education.
 - Food-planning guidance.
 - Relaxation activities and interactive games.
 
-### 6. Health History & Progress Dashboard
+### 5. Health History & Progress Dashboard
 - Glucose monitoring and historical trend visualization.
 - Retinal screening history.
 - Nutrition and lifestyle records.
@@ -87,13 +84,11 @@ These integrations will be introduced incrementally based on actual application 
 ```text
 DiaCare-Lifestyle/
 ├── DiaRetina/
-├── Home_Eye_Check/
 ├── Smart_Nutrition/
 ├── Routine_Manager/
 ├── Lifestyle_Companion/
 ├── Health_Dashboard/
 ├── database/
-├── docs/
 └── README.md
 ```
 
