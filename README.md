@@ -118,7 +118,7 @@ The project is being developed incrementally.
 - [ ] Home eye-check module
 - [x] Smart nutrition analyzer
 - [ ] Medication and routine manager
-- [ ] Lifestyle companion
+- [x] Lifestyle companion
 - [ ] Database integration
 - [x] Health history dashboard
 
