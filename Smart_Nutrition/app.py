@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 
@@ -6,6 +5,7 @@ import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
 from google import genai
+from groq import Groq
 
 from .engine import (
     load_foods,
@@ -41,10 +41,14 @@ def render():
     )
 
     if st.button("Analyse My Meal", type="primary"):
-        api_key = os.getenv("GEMINI_API_KEY")
+        gemini_api_key = os.getenv("GEMINI_API_KEY")
+        groq_api_key = os.getenv("GROQ_API_KEY")
 
-        if not api_key or api_key == "your_actual_api_key":
-            st.error("Please configure your Gemini API key in .env.")
+        if not gemini_api_key or gemini_api_key == "your_actual_api_key":
+            st.error(
+                "Please configure GEMINI_API_KEY in the root .env file. "
+                "Gemini is the primary service; Groq is only its quota-exhaustion backup."
+            )
             return
 
         if not meal.strip():
@@ -52,13 +56,18 @@ def render():
             return
 
         try:
-            with st.spinner("Analysing your meal..."):
-                client = genai.Client(api_key=api_key)
+            with st.spinner("Analysing your meal with Gemini..."):
+                gemini_client = genai.Client(api_key=gemini_api_key)
+                groq_client = Groq(api_key=groq_api_key) if groq_api_key else None
 
                 foods = load_foods()
                 gi_data = load_gi_reference()
 
-                analysis = parse_meal(client, meal)
+                analysis = parse_meal(
+                    gemini_client,
+                    meal,
+                    groq_client=groq_client,
+                )
 
                 items = analysis.get("items", [])
 

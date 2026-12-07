@@ -10,7 +10,6 @@ env/
 .env
 .env.*
 !.env.example
-.streamlit/secrets.toml
 
 # Jupyter
 .ipynb_checkpoints/
@@ -32,3 +31,15 @@ DiaRetina/test_image.png
 # System files
 .DS_Store
 Thumbs.db
+
+#Database
+database/*.db
+database/*.db-wal
+database/*.db-shm
+Routine_Manager/routine_data.db
+.streamlit/secrets.toml
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
